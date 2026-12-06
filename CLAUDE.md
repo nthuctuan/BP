@@ -1,0 +1,26 @@
+# Paměť projektu (pro Claude Code a další přispěvatele)
+
+Repozitář obsahuje dva statické weby a sadu AI agentů:
+
+- `/` – **Legacy Enterprises** (pre-exit příprava a prodej MSP; CZ, `en/`, `vi/`)
+- `/legent/` – **Legent AI** (AI agenti a automatizace pro MSP; CZ, `legent/en/`)
+- `/legent-agents/` – sada agentů Legent AI (Node.js, Claude API), koncept v `legent-agents/docs/KONCEPT.md`
+
+## Rozhodnutí majitele (závazná)
+
+- **Univerze a Viets jsou zrušené plány (6. 12. 2026).** Na webech, v dokumentech, PDF ani v textech je
+  nezmiňovat a nepřidávat zpět. Divize **Venture Studio** zůstává, ale bez konkrétních produktů
+  (teze studia + partnerství); zda ji ponechat, je otevřená otázka č. 11 v `docs/OPEN-QUESTIONS.md`.
+- Vietnamská stránka `vi/index.html` zůstává – je o službách Legacy Enterprises pro vietnamské podnikatele
+  v ČR (nástupnictví, prodej firmy), ne o platformě Viets.
+
+## Konvence
+
+- Čisté HTML/CSS/JS bez frameworku, fonty self-hosted, žádné cookies, žádné externí skripty.
+- Hlavička a patička se needitují ve stránkách: `tools/partials/<web>/*.html` → `npm run build`.
+- Firemní údaje v `site.config.json`; chybějící údaje jsou označené `[doplnit]` (viz `docs/OPEN-QUESTIONS.md`).
+- Pravidla kontroly faktur (`legent-agents/src/validators`, `src/rules`) se buildem kopírují do
+  `legent/assets/js/agents/` – needitovat kopie.
+- Před commitem: `npm test` (web) a `cd legent-agents && npm test` (agenti).
+- Texty v češtině, ověřitelná čísla se zdrojem, žádné nepodložené sliby.
+- Plán a log prací: `docs/ROADMAP.md`; výsledky testů: `docs/QA-REPORT.md`.

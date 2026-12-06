@@ -107,7 +107,7 @@ html {
 body, nav, section, footer, article, aside,
 .surface-el, .hero-aside, .div-card, .process-pipe,
 .gap-stat, .team-card, .persona, .contact-card, .form,
-.startup-card, .legent-line {
+.legent-line {
   transition:
     background-color 0.35s ease,
     color 0.25s ease,
@@ -527,28 +527,6 @@ section.thesis {
 .dline .price { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.06em; text-align: right; font-weight: 500; }
 .dline .price .small { color: var(--text-dim); font-weight: 400; }
 
-/* Startup karty (Venture Studio) */
-.startups { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.startup {
-  padding: 32px 28px; border-radius: 4px;
-  color: #fff; position: relative; overflow: hidden;
-}
-.startup.univerze { background: linear-gradient(140deg, #B45309 0%, #92400E 100%); }
-.startup.viets    { background: linear-gradient(140deg, #DC2626 0%, #991B1B 100%); }
-.startup .s-label {
-  font-family: var(--mono); font-size: 10px;
-  letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.9; margin-bottom: 14px;
-}
-.startup .s-nm {
-  font-family: var(--serif); font-size: 38px; font-weight: 600;
-  line-height: 1; margin-bottom: 12px; color: #fff;
-}
-.startup .s-ds { font-size: 14px; line-height: 1.55; opacity: 0.92; margin-bottom: 18px; }
-.startup .s-stat {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; opacity: 0.88;
-  border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px;
-}
-.startup .s-stat strong { font-weight: 600; }
 
 /* ================================================================
    12. LEGENT AI — tmavý ostrůvek (kontrast v obou módech)
@@ -682,7 +660,7 @@ section.ai-ops {
 /* ================================================================
    15. PERSONAE
    ================================================================ */
-.personae { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.personae { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .persona {
   background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
   padding: 26px 22px; display: flex; flex-direction: column;
@@ -697,7 +675,6 @@ section.ai-ops {
 .persona.p1 .ph { background: linear-gradient(135deg, #1B3A6B, #0F2347); color: #E5B65C; }
 .persona.p2 .ph { background: linear-gradient(135deg, #E5B65C, #C9953C); color: #1A1A2E; }
 .persona.p3 .ph { background: linear-gradient(135deg, #145232, #0A361F); color: #E5B65C; }
-.persona.p4 .ph { background: linear-gradient(135deg, #6C3BCA, #3B82F6); color: #fff; }
 .persona .role { font-family: var(--mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
 .persona .nm   { font-family: var(--serif); font-size: 19px; color: var(--text); font-weight: 500; line-height: 1.2; margin-bottom: 12px; }
 .persona .qt   {
@@ -847,12 +824,13 @@ footer { padding: 72px 0 36px; background: var(--bg); }
    ================================================================ */
 @media (max-width: 1000px) {
   .hero-grid, .divisions-head, .process-head, .legent-grid, .gap-mech,
-  .div-card, .startups, .legent-lines, .team-grid, .foot-top, .contact-grid { grid-template-columns: 1fr !important; gap: 36px; }
+  .div-card, .legent-lines, .team-grid, .foot-top, .contact-grid { grid-template-columns: 1fr !important; gap: 36px; }
   .div-card .div-meta { border-right: none; border-bottom: 1px solid var(--border-soft); padding-bottom: 20px; padding-right: 0; }
   .gap-stats { grid-template-columns: repeat(2, 1fr); }
   .gap-stat:nth-child(2) { border-right: none; }
   .gap-stat:nth-child(1), .gap-stat:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
   .personae { grid-template-columns: repeat(2, 1fr); }
+  .persona:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pipe-steps { grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .pstep { border-right: none; border-bottom: 1px solid var(--border-soft); padding-bottom: 20px; padding-left: 0 !important; }
   .nav-links { display: none; }
@@ -1267,12 +1245,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
    30. DROBNÉ UTILITY (místo inline stylů)
    ================================================================ */
 .hero-aside-row .big.big-sm { font-size: 38px; }
-a.dline, a.startup { text-decoration: none; }
+a.dline { text-decoration: none; }
 a.dline { transition: border-color .2s ease, background-color .2s ease; }
 a.dline:hover { background: var(--accent-tint); border-left-color: var(--accent); }
 [data-theme="dark"] a.dline:hover { background: var(--gold-tint); border-left-color: var(--gold-light); }
-a.startup { transition: transform .25s ease, box-shadow .25s ease; }
-a.startup:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -20px rgba(0,0,0,.6); }
 .btn-legent { color: var(--legent-text) !important; border: 1px solid rgba(255,255,255,0.25); background: transparent; }
 .btn-legent:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
 .pipe-head h3 { font-size: 22px; font-weight: 500; }
@@ -1306,20 +1282,9 @@ a.startup:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -20px rgb
 .pricing .ticks { margin-top: 6px; }
 .gap-mech a.on-dark { color: var(--gold-light); }
 .aside-ticks { padding: 26px 28px; }
-.product { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
-#viets .product { grid-template-columns: 1.1fr 0.9fr; }
-#viets .product .product-card { order: 2; }
-.product-card { min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 36px; }
-.product-card .s-nm { font-size: 64px; }
-.product h2 { font-size: clamp(40px, 4.6vw, 64px); }
 .split .card { height: 100%; }
 .contact-card .h3, .contact-left .h3, .h3 { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; margin-bottom: 24px; }
 .contact-fields .val a { word-break: break-word; }
-@media (max-width: 1000px) {
-  .product, #viets .product { grid-template-columns: 1fr; gap: 32px; }
-  #viets .product .product-card { order: 0; }
-  .product-card { min-height: 240px; }
-}
 
 /* ================================================================
    32. NÁSTROJE — Exit test a kalkulačka

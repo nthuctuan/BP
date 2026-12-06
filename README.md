@@ -37,6 +37,8 @@ node tools/images.mjs  # přegenerování ikon a OG obrázků
 - [`docs/SEO.md`](docs/SEO.md) — mapa klíčových slov a obsahový plán
 - [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md) — co doplnit před spuštěním
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — plán a log prací
+- [`legent-agents/README.md`](legent-agents/README.md) — sada AI agentů Legent AI (faktury, poptávky, KPI report)
+- [`CLAUDE.md`](CLAUDE.md) — paměť projektu: závazná rozhodnutí a konvence
 
 ## Přílohy ke stažení
 

@@ -15,7 +15,7 @@ nebo prvním odstavci, v meta popisku a v URL.
 | nástupnictví v rodinné firmě | `insights/nastupnictvi-v-rodinne-firme.html` | generační výměna, předání firmy dětem, management buy-out |
 | koupě firmy | `kupci.html` | koupit firmu, ETA, search fond, akvizice malé firmy |
 | M&A poradenství pro MSP (brand) | `index.html` | Legacy Enterprises, prodej firem MSP, Praha |
-| Univerze, Viets (brand) | `venture-studio.html` | komunitní platforma, vietnamská komunita podnikání |
+| Venture Studio (brand) | `venture-studio.html` | venture studio, produkty pro komunity, partnerství |
 
 ## Legent AI (legent.ai)
 

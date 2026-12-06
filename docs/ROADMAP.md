@@ -29,7 +29,7 @@ Legenda: `[x]` hotovo a ověřeno · `[~]` rozpracováno · `[ ]` čeká
 - [x] Úvodní stránka `index.html` (přestavba v2, aktualizované datumy, CTA na nástroje)
 - [x] `exit-readiness.html` — Exit Readiness Program (6 modulů, ceník, průběh, FAQ)
 - [x] `kupci.html` — Pro kupce (ETA, search fondy, matchmaking, mentoring)
-- [x] `venture-studio.html` — Univerze, Viets, teze studia
+- [x] `venture-studio.html` — teze studia, partnerství (projekty Univerze a Viets 6. 12. 2026 zrušeny a odstraněny)
 - [x] `o-nas.html` — teze, AI operační model, tým, hodnoty
 - [x] `kontakt.html` — kontaktní formulář + waiting list + průběh spolupráce
 - [x] `exit-test.html` — interaktivní Exit Readiness test (skóre, doporučení, lead)
@@ -99,7 +99,7 @@ Cíl: víc organické návštěvnosti (SEO/GEO), vyšší konverze a dosah mimo 
 ## Fáze 3 – obchodní kanály (do 22. 11.)
 
 - [x] Stránka „Pro partnery“ (`partneri.html`) – účetní, daňoví poradci, advokáti, banky: principy, role podle profese, 4 kroky doporučení, materiály pro klienty, FAQ (JSON-LD), formulář; odkaz z patičky, O nás, llms.txt
-- [x] Vietnamská stránka (`vi/index.html`) – hoàn cảnh, postup, ceny, Viets, formulář s vietnamskými hláškami, hreflang, přepínač VI, OG obrázek; **k revizi rodilým mluvčím** (OPEN-QUESTIONS #12)
+- [x] Vietnamská stránka (`vi/index.html`) – hoàn cảnh, postup, ceny, formulář (sekce Viets odstraněna 6. 12. 2026) s vietnamskými hláškami, hreflang, přepínač VI, OG obrázek; **k revizi rodilým mluvčím** (OPEN-QUESTIONS #12)
 - [x] Finální kontrola fáze 3 (testy 36 stránek, Lighthouse partneri 100 / vi 99, QA report)
 
 ## Fáze 4 – Legent AI: koncept a AI agenti (od 20. 11.)
@@ -134,3 +134,4 @@ Cíl: z Legent AI udělat skutečný produkt – nejen web, ale i funkční agen
 - **#5b (čt 19. 11. ~22:10)** — fáze 2 hotová: slovník, RSS, security.txt, 2+2 články, srovnání broker vs. příprava, sdílení výpočtů, EN verze; korektura + Lighthouse; `npm test` zelený (34 stránek).
 - **#6 (čt 19. 11. 22:20)** — fáze 3 hotová (Pro partnery, vietnamská stránka). Všechny body fází 1–3 hotové a ověřené → smyčka ukončena.
 - **#F4 (pá 20. 11.)** — Legent AI: sada agentů `legent-agents/` v0.1 (faktury, poptávky, KPI report; Claude API se strukturovanými výstupy a server-side fallbackem, kontroly IČO/DIČ/DPH/účtů, ARES, registr plátců DPH, fronta ke schválení, audit log, CLI, offline demo, 23 testů, CI job), produktový koncept `docs/KONCEPT.md`, nová stránka `legent/agenti.html` (katalog, diagram průběhu, úrovně autonomie L0–L3, živá ukázka kontroly faktury nad stejnými pravidly jako agent, FAQ + JSON-LD), odkazy z navigace, patičky, úvodu, článku a llms.txt. Lighthouse agenti.html: 98/100/100/100. Opraveno: duplicitní „Insights“ v mobilním menu Legent.
+- **#F5 (ne 6. 12.)** — Univerze a Viets jsou zrušené plány: odstraněny z úvodní stránky (karta Venture Studio přepracována na teze studia a partnerství, persona studenta Univerze), stránky Venture Studio (sekce produktů, JSON-LD ItemList, titulek a popisky), O nás (bio CTO), kontaktního formuláře a předvýběru tématu, vietnamské stránky (sekce Viets a položky menu), PDF one-pageru, llms.txt, CSS a SEO dokumentace. Rozhodnutí zapsáno do `CLAUDE.md`.
