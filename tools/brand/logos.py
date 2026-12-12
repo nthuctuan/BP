@@ -1,4 +1,4 @@
-"""Kolo 2: jednoduché návrhy loga Legacy Enterprises (jen logo, bez identity).
+"""Kola 2+: jednoduché návrhy loga Legacy Enterprises (jen logo, bez identity).
 
   python3 tools/brand/logos.py   → brand/logo-navrhy/*.svg + index.html
 
@@ -25,6 +25,13 @@ SRC = {
     'CormorantGaramond-Italic': 'ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf',
     'BodoniModa': 'ofl/bodonimoda/BodoniModa%5Bopsz,wght%5D.ttf',
     'Outfit': 'ofl/outfit/Outfit%5Bwght%5D.ttf',
+    'Archivo': 'ofl/archivo/Archivo%5Bwdth,wght%5D.ttf',
+    'InstrumentSerif-Regular': 'ofl/instrumentserif/InstrumentSerif-Regular.ttf',
+    'InstrumentSerif-Italic': 'ofl/instrumentserif/InstrumentSerif-Italic.ttf',
+    'Bitter': 'ofl/bitter/Bitter%5Bwght%5D.ttf',
+    'GreatVibes-Regular': 'ofl/greatvibes/GreatVibes-Regular.ttf',
+    'Nunito': 'ofl/nunito/Nunito%5Bwght%5D.ttf',
+    'SpaceGrotesk': 'ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf',
 }
 INSTANCES = {
     'Manrope-Regular': ('Manrope', {'wght': 400}), 'Manrope-Medium': ('Manrope', {'wght': 500}),
@@ -34,6 +41,13 @@ INSTANCES = {
     'CormorantItalic-SemiBold': ('CormorantGaramond-Italic', {'wght': 600}),
     'Bodoni-SemiBold': ('BodoniModa', {'wght': 600, 'opsz': 28}),
     'Outfit-Medium': ('Outfit', {'wght': 500}), 'Outfit-SemiBold': ('Outfit', {'wght': 600}),
+    'Archivo-ExpBold': ('Archivo', {'wdth': 125, 'wght': 700}), 'Archivo-ExpRegular': ('Archivo', {'wdth': 125, 'wght': 400}),
+    'Archivo-CondBold': ('Archivo', {'wdth': 62, 'wght': 700}), 'Archivo-CondLight': ('Archivo', {'wdth': 62, 'wght': 350}),
+    'Instrument-Regular': ('InstrumentSerif-Regular', {}), 'Instrument-Italic': ('InstrumentSerif-Italic', {}),
+    'Bitter-Bold': ('Bitter', {'wght': 700}), 'Bitter-Medium': ('Bitter', {'wght': 500}),
+    'GreatVibes': ('GreatVibes-Regular', {}),
+    'Nunito-ExtraBold': ('Nunito', {'wght': 800}), 'Nunito-Regular': ('Nunito', {'wght': 400}),
+    'SpaceGrotesk-Bold': ('SpaceGrotesk', {'wght': 700}), 'SpaceGrotesk-Regular': ('SpaceGrotesk', {'wght': 400}),
 }
 
 
@@ -47,8 +61,9 @@ def fonts():
         if not os.path.exists(src):
             urllib.request.urlretrieve('https://raw.githubusercontent.com/google/fonts/main/' + SRC[fam], src)
         vf = TTFont(src)
-        full = {a.axisTag: a.defaultValue for a in vf['fvar'].axes} | axes
-        instancer.instantiateVariableFont(vf, full, inplace=True)
+        if 'fvar' in vf:
+            full = {a.axisTag: a.defaultValue for a in vf['fvar'].axes} | axes
+            instancer.instantiateVariableFont(vf, full, inplace=True)
         vf.save(out)
 
 
@@ -197,6 +212,68 @@ def n8(c, ink, acc):  # pečeť
     c.text('Cormorant-SemiBold', 'ENTERPRISES', cap2, 88, 34 + 6 + cap2, ink, build.justify('Cormorant-SemiBold', 'ENTERPRISES', cap2, w))
 
 
+# ---------------------------------------------------------------- kolo 3
+def n9(c, ink, acc):  # malá písmena
+    c.text('Outfit-Medium', 'legacy enterprises', 30, 0, 30, ink, -0.3)
+
+
+def n10(c, ink, acc):  # široké verzálky
+    cap = 24
+    w = m('Archivo-ExpBold', 'LEGACY', cap, cap * 0.05)
+    c.text('Archivo-ExpBold', 'LEGACY', cap, 0, cap, ink, cap * 0.05)
+    cap2 = 8
+    w2 = m('Archivo-ExpRegular', 'ENTERPRISES', cap2, cap2 * 0.6)
+    c.text('Archivo-ExpRegular', 'ENTERPRISES', cap2, (w - w2) / 2, cap + 12 + cap2, ink, cap2 * 0.6)
+
+
+def n11(c, ink, acc):  # úzké
+    cap = 40
+    w = c.text('Archivo-CondBold', 'LEGACY', cap, 0, cap, ink, 0.4)
+    c.text('Archivo-CondLight', 'ENTERPRISES', cap, w + cap * 0.22, cap, ink, 0.4)
+
+
+def n12(c, ink, acc):  # moderní patkové
+    cap = 34
+    w = c.text('Instrument-Regular', 'Legacy', cap, 0, cap, ink, -0.2)
+    c.text('Instrument-Italic', 'Enterprises', cap, w + cap * 0.24, cap, ink, -0.2)
+
+
+def n13(c, ink, acc):  # slab
+    cap = 38
+    w = c.text('Bitter-Bold', 'Legacy', cap, 0, cap, ink, -0.4)
+    cap2 = 9
+    c.rect(0, cap + 20, 14, 2.6, acc)
+    c.text('Bitter-Medium', 'ENTERPRISES', cap2, 22, cap + 20 + 1.3 + cap2 / 2, ink, cap2 * 0.32)
+
+
+def n14(c, ink, acc):  # podpis
+    cap = 40
+    w = c.text('GreatVibes', 'Legacy', cap, 0, cap, ink, 0)
+    cap2 = 7.6
+    w2 = m('Manrope-SemiBold', 'ENTERPRISES', cap2, cap2 * 0.55)
+    c.text('Manrope-SemiBold', 'ENTERPRISES', cap2, (w - w2) / 2, cap + 30 + cap2, ink, cap2 * 0.55)
+
+
+def n15(c, ink, acc):  # zaoblené
+    cap = 30
+    c.text('Nunito-ExtraBold', 'Legacy', cap, 0, cap, ink, -0.3)
+    c.text('Nunito-Regular', 'Enterprises', cap, 0, cap * 2 + 14, ink, -0.2)
+
+
+def path_l(c, ink, acc, x=0, y=0):
+    sw = 9
+    d = f'M{x + 10} {y + 6}V{y + 42}Q{x + 10} {y + 56} {x + 24} {y + 56}H{x + 46}'
+    c.raw(f'<path d="{d}" fill="none" stroke="{ink}" stroke-width="{sw}" stroke-linecap="round"/>'
+          f'<circle cx="{x + 61}" cy="{y + 56}" r="5.5" fill="{acc}"/>', (x + 10 - sw / 2, y + 6 - sw / 2, x + 66.5, y + 56 + sw / 2))
+
+
+def n16(c, ink, acc):  # cesta
+    path_l(c, ink, acc)
+    cap = 20
+    w = c.text('SpaceGrotesk-Bold', 'Legacy', cap, 86, 31 - 4, ink, -0.2)
+    c.text('SpaceGrotesk-Regular', 'Enterprises', cap, 86, 31 + 6 + cap, ink, -0.1)
+
+
 LOGOS = [
     ('01-cisty', 'Čistý', 'Jen název v moderním bezpatkovém písmu. Nic navíc – funguje všude, nestárne.', '#151515', '#151515', n1, None),
     ('02-kapitalky', 'Kapitálky', 'Klasické verzálky s jemnou linkou. Klidné, důvěryhodné, jako advokátní kancelář.', '#1D2B45', '#9C7F4F', n2, None),
@@ -206,7 +283,19 @@ LOGOS = [
     ('06-poloviny', 'Dvě poloviny', 'Kruh ze dvou polovin: ta, kterou majitel vybudoval, a ta, kterou převezme nástupce.', '#12355B', '#12355B', n6, lambda c, i: halves(c, i)),
     ('07-kurziva', 'Kurzíva', 'Elegantní patková kurzíva, osobní jako podpis majitele.', '#2B1D16', '#2B1D16', n7, None),
     ('08-pecet', 'Pečeť', 'Kulatá pečeť s iniciálou: tradice, závazek, podpis pod smlouvou.', '#1E3328', '#1E3328', n8, lambda c, i: seal(c, i)),
+    # kolo 3 (12. 12.) – jiné styly, stále jen logo
+    ('09-mala-pismena', 'Malá písmena', 'Celý název malými písmeny v geometrickém písmu. Přátelské, nenucené, moderní.', '#1F3A33', '#1F3A33', n9, None),
+    ('10-siroke', 'Široké verzálky', 'Rozšířené tučné verzálky. Stabilní a sebevědomé, jako značka stavební nebo průmyslové firmy.', '#111111', '#111111', n10, None),
+    ('11-uzke', 'Úzké', 'Úzké vysoké písmo na jednom řádku, tučné a tenké. Úsporné, výrazné na webu i na fasádě.', '#0E2A47', '#0E2A47', n11, None),
+    ('12-redakcni', 'Redakční patkové', 'Současné patkové písmo s kurzívou, jak ho používají kvalitní časopisy. Kultivované, ne staromódní.', '#1A1A1A', '#1A1A1A', n12, None),
+    ('13-slab', 'Pevné patky', 'Písmo s hranatými patkami – poctivé, řemeslné, „inženýrské“. S krátkou barevnou linkou.', '#2E2A26', '#B5562B', n13, None),
+    ('14-podpis', 'Podpis', 'Název napsaný jako vlastnoruční podpis. Osobní – za firmou stojí konkrétní lidé.', '#1B2A41', '#1B2A41', n14, None),
+    ('15-zaoblene', 'Zaoblené', 'Měkké zaoblené písmo na dva řádky. Lidské a přístupné, bez korporátního chladu.', '#1F4F52', '#1F4F52', n15, None),
+    ('16-cesta', 'Cesta', 'Písmeno L nakreslené jednou linkou, která zahne a dojde k cíli (bod). Cesta k prodeji firmy.', '#141414', '#C2461C', n16, lambda c, i: path_l(c, i, i)),
 ]
+ROUNDS = {'01': 2, '02': 2, '03': 2, '04': 2, '05': 2, '06': 2, '07': 2, '08': 2}
+SHORTLIST = ['01']          # užší výběr majitele
+CURRENT = 3                 # aktuální kolo (ostatní čísla nad 08 patří sem)
 
 
 def render(fn, ink, acc, pad=0):
@@ -238,12 +327,12 @@ def main():
             open(os.path.join(OUT, f'{slug}-ikona.svg'), 'w').write(ic)
             icon = f'<span class="ico" style="background:{ink}">{inline(ic)}</span>'
         num = slug[:2]
-        cards.append(f'''<article class="card" id="n{num}">
+        cards.append((num, f'''<article class="card" id="n{num}">
   <div class="stage">{inline(color)}</div>
   <div class="row"><span class="dark" style="background:{ink}">{inline(white)}</span>{icon}<span class="mini">{inline(black)}</span></div>
   <h2><span>{num}</span> {html.escape(name)}</h2>
   <p>{html.escape(idea)}</p>
-</article>''')
+</article>'''))
     page = f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -251,7 +340,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Návrhy loga Legacy</title>
-<meta name="description" content="Osm jednoduchých návrhů loga Legacy Enterprises k výběru.">
+<meta name="description" content="Jednoduché návrhy loga Legacy Enterprises k výběru: užší výběr a nová kola.">
 <meta name="claude:search" content="Legacy Enterprises logo návrhy monogram wordmark">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#F6F6F4,#151514);--fg:light-dark(#1A1A19,#ECEBE8);--mut:light-dark(#62615C,#A6A49E);
@@ -273,20 +362,39 @@ h1{{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;m
 .mini{{flex:none;width:120px;background:#fff;border:1px solid var(--line);padding:8px}}.mini svg{{max-height:16px;max-width:100%;width:auto;height:auto}}
 h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weight:500;margin-right:4px}}
 .card p{{margin:0 20px;color:var(--mut);font-size:.95rem}}
+.sec{{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 14px}}.sec small{{color:var(--mut);font-weight:500;font-size:.9rem;margin-left:4px}}
+.past{{margin-top:40px}}.past summary{{cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--mut);padding:8px 0}}
+.small .stage{{height:160px;padding:26px}}.small .stage svg{{max-height:80px}}
 .note{{color:var(--mut);font-size:.9rem;margin-top:32px;max-width:70ch}}
 @media (max-width:760px){{.grid{{grid-template-columns:1fr}}.stage{{height:180px;padding:28px}}.mini{{width:96px}}}}
 </style>
 </head>
 <body><main class="wrap">
 <h1>Návrhy loga Legacy Enterprises</h1>
-<p class="sub">Osm jednoduchých návrhů – jen logo, bez celé identity. Ke každému je ukázka na tmavém podkladu{', ikona' if any(l[6] for l in LOGOS) else ''} a malá velikost. Stačí napsat čísla, která se líbí (třeba i „jako 03, ale písmo z 07“), a vybrané rozpracuji.</p>
+<p class="sub">Jen logo, bez celé identity. Ke každému návrhu je ukázka na tmavém podkladu, u symbolů ikona, a malá velikost. Stačí napsat čísla, která se líbí (třeba i „jako 09, ale písmo z 12“).</p>
+<h2 class="sec">Užší výběr <small>{len(SHORTLIST)}</small></h2>
 <div class="grid">
-{''.join(cards)}
+{''.join(c for n, c in cards if n in SHORTLIST)}
 </div>
-<p class="note">Barvy jsou zatím jen orientační; o paletě se rozhodne až po výběru loga. Před zavedením je potřeba rešerše ochranné známky (ÚPV, EUIPO). Písma: Manrope, Cormorant Garamond, Bodoni Moda, Outfit (zdarma, licence SIL OFL).</p>
+<h2 class="sec">Kolo {CURRENT} – nové směry <small>{sum(1 for n, _ in cards if n not in ROUNDS)}</small></h2>
+<div class="grid">
+{''.join(c for n, c in cards if n not in ROUNDS)}
+</div>
+<details class="past"><summary>Kolo 2 – nevybrané návrhy ({sum(1 for n, _ in cards if n in ROUNDS and n not in SHORTLIST)})</summary>
+<div class="grid small">
+{''.join(c for n, c in cards if n in ROUNDS and n not in SHORTLIST)}
+</div></details>
+<p class="note">Barvy jsou zatím jen orientační; o paletě se rozhodne až po výběru loga. Před zavedením je potřeba rešerše ochranné známky (ÚPV, EUIPO). Všechna použitá písma jsou z Google Fonts, zdarma pod licencí SIL OFL.</p>
 </main></body></html>
 '''
     open(os.path.join(OUT, 'index.html'), 'w').write(page)
+    import shutil
+    short = os.path.join(OUT, 'uzsi-vyber')
+    shutil.rmtree(short, ignore_errors=True)
+    os.makedirs(short)
+    for f in os.listdir(OUT):
+        if f[:2] in SHORTLIST and f.endswith('.svg'):
+            shutil.copy(os.path.join(OUT, f), short)
     print('✓', len(LOGOS), 'návrhů →', OUT)
 
 

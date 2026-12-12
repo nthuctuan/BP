@@ -1,6 +1,7 @@
 # Návrhy značky Legacy Enterprises
 
-> **Aktuálně: kolo 2 – jen návrhy loga** → `logo-navrhy/index.html` (8 jednoduchých log, SVG barevné / bílé / černé).
+> **Aktuálně: jen návrhy loga** → `logo-navrhy/index.html`. Užší výběr: **01 Čistý** (`logo-navrhy/uzsi-vyber/`).
+> Kolo 3 (09–16) čeká na reakci; kolo 2 (02–08) kromě 01 nevybráno. SVG barevné / bílé / černé.
 > Celá identita se zpracuje až po výběru loga. Níže popsané směry A–C (kolo 1) majitel 12. 12. 2026 zamítl;
 > soubory zůstávají jen pro záznam.
 

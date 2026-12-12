@@ -14,6 +14,8 @@ Repozitář obsahuje dva statické weby a sadu AI agentů:
 - **Branding (12. 12. 2026):** návrhy celé identity A Klenák, B Štafeta, C Letokruhy majitel zamítl. Od teď
   navrhovat **jen jednoduchá loga** (`brand/logo-navrhy/`, generátor `tools/brand/logos.py`); celou identitu
   (paleta, šablony, tiskoviny) dělat až po schválení konkrétního loga. Web zatím zůstává v původní modré se zlatou.
+  **Užší výběr** (seznam potenciálních verzí): **01 Čistý** – `SHORTLIST` v `tools/brand/logos.py`, soubory
+  v `brand/logo-navrhy/uzsi-vyber/`. Kolo 2 (02–08) kromě 01 nevybráno; kolo 3 (09–16) čeká na reakci.
 - Vietnamská stránka `vi/index.html` zůstává – je o službách Legacy Enterprises pro vietnamské podnikatele
   v ČR (nástupnictví, prodej firmy), ne o platformě Viets.
 
