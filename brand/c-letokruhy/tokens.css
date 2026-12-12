@@ -1,0 +1,9 @@
+/* Legacy Enterprises – návrh C „Letokruhy“ – barevné a typografické tokeny */
+:root {
+  --le-bordeaux: #6B1D33; /* Bordó – Hlavní barva – logo, plochy, nadpisy */
+  --le-linen: #F1E9DC; /* Len – Podklad */
+  --le-graphite: #26211F; /* Grafit – Text, letokruhy */
+  --le-oak: #A8743F; /* Dub – Akcent – grafy, ikony (ne pro drobný text) */
+  --le-font-display: "Fraunces", Georgia, serif;
+  --le-font-text: "Inter", Arial, sans-serif;
+}

@@ -1,0 +1,9 @@
+/* Legacy Enterprises – návrh A „Klenák“ – barevné a typografické tokeny */
+:root {
+  --le-ink: #0F2A44; /* Inkoust – Hlavní barva – text, plochy, logo */
+  --le-stone: #F3EFE6; /* Vápenec – Podklad – papír, pozadí */
+  --le-brass: #B8893B; /* Mosaz – Akcent – klenák, linky, čísla (ne pro drobný text) */
+  --le-slate: #5B6B7A; /* Břidlice – Doplňková – popisky, grafy */
+  --le-font-display: "Lora", Georgia, serif;
+  --le-font-text: "Inter", Arial, sans-serif;
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bordeaux",
+    "name": "Bordó",
+    "hex": "#6B1D33",
+    "role": "Hlavní barva – logo, plochy, nadpisy",
+    "share": 40,
+    "rgb": [
+      107,
+      29,
+      51
+    ],
+    "cmyk_orientacni": [
+      0,
+      73,
+      52,
+      58
+    ]
+  },
+  {
+    "id": "linen",
+    "name": "Len",
+    "hex": "#F1E9DC",
+    "role": "Podklad",
+    "share": 35,
+    "rgb": [
+      241,
+      233,
+      220
+    ],
+    "cmyk_orientacni": [
+      0,
+      3,
+      9,
+      5
+    ]
+  },
+  {
+    "id": "graphite",
+    "name": "Grafit",
+    "hex": "#26211F",
+    "role": "Text, letokruhy",
+    "share": 15,
+    "rgb": [
+      38,
+      33,
+      31
+    ],
+    "cmyk_orientacni": [
+      0,
+      13,
+      18,
+      85
+    ]
+  },
+  {
+    "id": "oak",
+    "name": "Dub",
+    "hex": "#A8743F",
+    "role": "Akcent – grafy, ikony (ne pro drobný text)",
+    "share": 10,
+    "rgb": [
+      168,
+      116,
+      63
+    ],
+    "cmyk_orientacni": [
+      0,
+      31,
+      62,
+      34
+    ]
+  }
+]

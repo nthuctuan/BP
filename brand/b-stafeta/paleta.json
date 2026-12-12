@@ -1,0 +1,92 @@
+[
+  {
+    "id": "green",
+    "name": "Smrk",
+    "hex": "#0D4D3B",
+    "role": "Hlavní barva – logo, plochy, nadpisy",
+    "share": 45,
+    "rgb": [
+      13,
+      77,
+      59
+    ],
+    "cmyk_orientacni": [
+      83,
+      0,
+      23,
+      70
+    ]
+  },
+  {
+    "id": "paper",
+    "name": "Bílá",
+    "hex": "#FFFFFF",
+    "role": "Podklad",
+    "share": 35,
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "cmyk_orientacni": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "signal",
+    "name": "Signál",
+    "hex": "#FF5A1F",
+    "role": "Akcent – druhé L, výzvy k akci, zvýraznění (ne pro drobný text)",
+    "share": 10,
+    "rgb": [
+      255,
+      90,
+      31
+    ],
+    "cmyk_orientacni": [
+      0,
+      65,
+      88,
+      0
+    ]
+  },
+  {
+    "id": "ink",
+    "name": "Uhel",
+    "hex": "#111614",
+    "role": "Text",
+    "share": 5,
+    "rgb": [
+      17,
+      22,
+      20
+    ],
+    "cmyk_orientacni": [
+      23,
+      0,
+      9,
+      91
+    ]
+  },
+  {
+    "id": "mist",
+    "name": "Mlha",
+    "hex": "#E3EFE9",
+    "role": "Doplňková – podklady boxů, tabulky",
+    "share": 5,
+    "rgb": [
+      227,
+      239,
+      233
+    ],
+    "cmyk_orientacni": [
+      5,
+      0,
+      3,
+      6
+    ]
+  }
+]

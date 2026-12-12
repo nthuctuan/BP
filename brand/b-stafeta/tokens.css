@@ -1,0 +1,10 @@
+/* Legacy Enterprises – návrh B „Štafeta“ – barevné a typografické tokeny */
+:root {
+  --le-green: #0D4D3B; /* Smrk – Hlavní barva – logo, plochy, nadpisy */
+  --le-paper: #FFFFFF; /* Bílá – Podklad */
+  --le-signal: #FF5A1F; /* Signál – Akcent – druhé L, výzvy k akci, zvýraznění (ne pro drobný text) */
+  --le-ink: #111614; /* Uhel – Text */
+  --le-mist: #E3EFE9; /* Mlha – Doplňková – podklady boxů, tabulky */
+  --le-font-display: "Schibsted Grotesk", Arial, sans-serif;
+  --le-font-text: "Schibsted Grotesk", Arial, sans-serif;
+}

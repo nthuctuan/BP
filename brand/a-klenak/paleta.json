@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ink",
+    "name": "Inkoust",
+    "hex": "#0F2A44",
+    "role": "Hlavní barva – text, plochy, logo",
+    "share": 55,
+    "rgb": [
+      15,
+      42,
+      68
+    ],
+    "cmyk_orientacni": [
+      78,
+      38,
+      0,
+      73
+    ]
+  },
+  {
+    "id": "stone",
+    "name": "Vápenec",
+    "hex": "#F3EFE6",
+    "role": "Podklad – papír, pozadí",
+    "share": 30,
+    "rgb": [
+      243,
+      239,
+      230
+    ],
+    "cmyk_orientacni": [
+      0,
+      2,
+      5,
+      5
+    ]
+  },
+  {
+    "id": "brass",
+    "name": "Mosaz",
+    "hex": "#B8893B",
+    "role": "Akcent – klenák, linky, čísla (ne pro drobný text)",
+    "share": 10,
+    "rgb": [
+      184,
+      137,
+      59
+    ],
+    "cmyk_orientacni": [
+      0,
+      26,
+      68,
+      28
+    ]
+  },
+  {
+    "id": "slate",
+    "name": "Břidlice",
+    "hex": "#5B6B7A",
+    "role": "Doplňková – popisky, grafy",
+    "share": 5,
+    "rgb": [
+      91,
+      107,
+      122
+    ],
+    "cmyk_orientacni": [
+      25,
+      12,
+      0,
+      52
+    ]
+  }
+]
