@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FONTS = os.path.join(ROOT, 'brand', 'fonts')
 OUT = os.path.join(ROOT, 'brand')
 PRINT = os.path.join(ROOT, 'tools', 'brand', '.cache', 'print')
+FONT_DIRS = [FONTS, os.path.join(ROOT, 'tools', 'brand', '.cache', 'static')]
 
 # ---------------------------------------------------------------- směry
 DIRECTIONS = [
@@ -101,7 +102,7 @@ _fonts = {}
 
 def _load(name):
     if name not in _fonts:
-        path = os.path.join(FONTS, name + '.ttf')
+        path = next(p for p in (os.path.join(d, name + '.ttf') for d in FONT_DIRS) if os.path.exists(p))
         tt = TTFont(path)
         hbf = hb.Font(hb.Face(hb.Blob.from_file_path(path))) if hb else None
         _fonts[name] = (tt, hbf, tt['head'].unitsPerEm, tt['OS/2'].sCapHeight)

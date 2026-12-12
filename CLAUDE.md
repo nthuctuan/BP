@@ -11,6 +11,9 @@ Repozitář obsahuje dva statické weby a sadu AI agentů:
 - **Univerze a Viets jsou zrušené plány (6. 12. 2026).** Na webech, v dokumentech, PDF ani v textech je
   nezmiňovat a nepřidávat zpět. Divize **Venture Studio** zůstává, ale bez konkrétních produktů
   (teze studia + partnerství); zda ji ponechat, je otevřená otázka č. 11 v `docs/OPEN-QUESTIONS.md`.
+- **Branding (12. 12. 2026):** návrhy celé identity A Klenák, B Štafeta, C Letokruhy majitel zamítl. Od teď
+  navrhovat **jen jednoduchá loga** (`brand/logo-navrhy/`, generátor `tools/brand/logos.py`); celou identitu
+  (paleta, šablony, tiskoviny) dělat až po schválení konkrétního loga. Web zatím zůstává v původní modré se zlatou.
 - Vietnamská stránka `vi/index.html` zůstává – je o službách Legacy Enterprises pro vietnamské podnikatele
   v ČR (nástupnictví, prodej firmy), ne o platformě Viets.
 

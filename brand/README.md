@@ -1,12 +1,16 @@
 # Návrhy značky Legacy Enterprises
 
+> **Aktuálně: kolo 2 – jen návrhy loga** → `logo-navrhy/index.html` (8 jednoduchých log, SVG barevné / bílé / černé).
+> Celá identita se zpracuje až po výběru loga. Níže popsané směry A–C (kolo 1) majitel 12. 12. 2026 zamítl;
+> soubory zůstávají jen pro záznam.
+
 Tři směry vizuální identity. Přehled se vším na jednom místě: **`brand/index.html`** (otevřít v prohlížeči).
 
 | Směr | Charakter | Symbol | Barvy | Písmo | Věta |
 |---|---|---|---|---|---|
 | **A · Klenák** | evoluce, bezpečná volba | klenák s písmenem L | Inkoust #0F2A44, Mosaz #B8893B, Vápenec #F3EFE6 | Lora + Inter | Firma, která drží i bez vás. |
 | **B · Štafeta** | odvážná | dvě L předávající si čtverec | Smrk #0D4D3B, Signál #FF5A1F, Mlha #E3EFE9 | Schibsted Grotesk | Předání v nejlepší formě. |
-| **C · Letokruhy** | emotivní, **doporučená** | mimostředné letokruhy | Bordó #6B1D33, Dub #A8743F, Len #F1E9DC | Fraunces + Inter | Hodnota, která roste léta. |
+| **C · Letokruhy** | emotivní | mimostředné letokruhy | Bordó #6B1D33, Dub #A8743F, Len #F1E9DC | Fraunces + Inter | Hodnota, která roste léta. |
 
 ## Co obsahuje každá složka (`a-klenak/`, `b-stafeta/`, `c-letokruhy/`)
 
@@ -34,7 +38,8 @@ CMYK hodnoty jsou orientační převod z RGB – před tiskem nechte ověřit ti
 ## Generování
 
 ```
-npm run brand   # fonts.py → build.py → render.mjs → office.py → portfolio.py (tools/brand/)
+npm run brand:logo   # kolo 2: tools/brand/logos.py → logo-navrhy/
+npm run brand        # kolo 1: fonts.py → build.py → render.mjs → office.py → portfolio.py (tools/brand/)
 ```
 
 Potřebuje Python 3 (fontTools, uharfbuzz, python-docx, python-pptx, Pillow), Node s Playwrightem

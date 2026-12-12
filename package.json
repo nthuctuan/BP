@@ -11,6 +11,7 @@
     "validate": "html-validate \"**/*.html\"",
     "test": "node tools/build.mjs --check && npm run validate && node tests/seo.mjs && node tests/run.mjs",
     "seo": "node tests/seo.mjs",
+    "brand:logo": "python3 tools/brand/logos.py",
     "brand": "python3 tools/brand/fonts.py && python3 tools/brand/build.py && node tools/brand/render.mjs && python3 tools/brand/office.py && python3 tools/brand/portfolio.py"
   },
   "devDependencies": {
