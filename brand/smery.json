@@ -1,0 +1,302 @@
+[
+  {
+    "id": "a-klenak",
+    "letter": "A",
+    "name": "Klenák",
+    "kind": "Evoluce",
+    "tagline": "Firma, která drží i bez vás.",
+    "idea": "Klenák je kámen na vrcholu oblouku, který drží celou stavbu. Přesně to děláme s firmou před prodejem: aby stála i ve chvíli, kdy z ní majitel odejde.",
+    "assets": [
+      "Tvar klenáku (lichoběžník) – rámeček fotek, odrážky, výřezy",
+      "Dvojice inkoust + mosaz",
+      "Kapitálky LEGACY s rozpaleným ENTERPRISES",
+      "Věta „Firma, která drží i bez vás.“"
+    ],
+    "voice": "Klidný, věcný, rozvážný. Mluví jako zkušený rodinný poradce: krátké věty, žádná módní slova.",
+    "headline": "Kolik bude vaše firma stát, až v ní nebudete?",
+    "colors": [
+      {
+        "id": "ink",
+        "name": "Inkoust",
+        "hex": "#0F2A44",
+        "role": "Hlavní barva – text, plochy, logo",
+        "share": 55,
+        "rgb": [
+          15,
+          42,
+          68
+        ],
+        "cmyk_orientacni": [
+          78,
+          38,
+          0,
+          73
+        ]
+      },
+      {
+        "id": "stone",
+        "name": "Vápenec",
+        "hex": "#F3EFE6",
+        "role": "Podklad – papír, pozadí",
+        "share": 30,
+        "rgb": [
+          243,
+          239,
+          230
+        ],
+        "cmyk_orientacni": [
+          0,
+          2,
+          5,
+          5
+        ]
+      },
+      {
+        "id": "brass",
+        "name": "Mosaz",
+        "hex": "#B8893B",
+        "role": "Akcent – klenák, linky, čísla (ne pro drobný text)",
+        "share": 10,
+        "rgb": [
+          184,
+          137,
+          59
+        ],
+        "cmyk_orientacni": [
+          0,
+          26,
+          68,
+          28
+        ]
+      },
+      {
+        "id": "slate",
+        "name": "Břidlice",
+        "hex": "#5B6B7A",
+        "role": "Doplňková – popisky, grafy",
+        "share": 5,
+        "rgb": [
+          91,
+          107,
+          122
+        ],
+        "cmyk_orientacni": [
+          25,
+          12,
+          0,
+          52
+        ]
+      }
+    ],
+    "fonts": {
+      "display": "Lora",
+      "text": "Inter"
+    }
+  },
+  {
+    "id": "b-stafeta",
+    "letter": "B",
+    "name": "Štafeta",
+    "kind": "Odvážná",
+    "tagline": "Předání v nejlepší formě.",
+    "idea": "Dvě písmena L, která si předávají čtverec: jedno odchází, druhé přebírá. Značka stojí na okamžiku předání – mezi majitelem a nástupcem, prodávajícím a kupcem.",
+    "assets": [
+      "Symbol dvou L – a jeho rohy jako rámeček obsahu",
+      "Signální oranžová",
+      "Tučné bezpatkové písmo s malými písmeny",
+      "Věta „Předání v nejlepší formě.“"
+    ],
+    "voice": "Přímý, energický, sebevědomý. Krátké výzvy, aktivní slovesa, konkrétní čísla.",
+    "headline": "Je vaše firma připravená na předání?",
+    "colors": [
+      {
+        "id": "green",
+        "name": "Smrk",
+        "hex": "#0D4D3B",
+        "role": "Hlavní barva – logo, plochy, nadpisy",
+        "share": 45,
+        "rgb": [
+          13,
+          77,
+          59
+        ],
+        "cmyk_orientacni": [
+          83,
+          0,
+          23,
+          70
+        ]
+      },
+      {
+        "id": "paper",
+        "name": "Bílá",
+        "hex": "#FFFFFF",
+        "role": "Podklad",
+        "share": 35,
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "cmyk_orientacni": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "signal",
+        "name": "Signál",
+        "hex": "#FF5A1F",
+        "role": "Akcent – druhé L, výzvy k akci, zvýraznění (ne pro drobný text)",
+        "share": 10,
+        "rgb": [
+          255,
+          90,
+          31
+        ],
+        "cmyk_orientacni": [
+          0,
+          65,
+          88,
+          0
+        ]
+      },
+      {
+        "id": "ink",
+        "name": "Uhel",
+        "hex": "#111614",
+        "role": "Text",
+        "share": 5,
+        "rgb": [
+          17,
+          22,
+          20
+        ],
+        "cmyk_orientacni": [
+          23,
+          0,
+          9,
+          91
+        ]
+      },
+      {
+        "id": "mist",
+        "name": "Mlha",
+        "hex": "#E3EFE9",
+        "role": "Doplňková – podklady boxů, tabulky",
+        "share": 5,
+        "rgb": [
+          227,
+          239,
+          233
+        ],
+        "cmyk_orientacni": [
+          5,
+          0,
+          3,
+          6
+        ]
+      }
+    ],
+    "fonts": {
+      "display": "Schibsted Grotesk",
+      "text": "Schibsted Grotesk"
+    }
+  },
+  {
+    "id": "c-letokruhy",
+    "letter": "C",
+    "name": "Letokruhy",
+    "kind": "Emotivní",
+    "tagline": "Hodnota, která roste léta.",
+    "idea": "Letokruhy jsou roky práce, které majitel do firmy vložil. Vnější kruh v barvě značky je okamžik, kdy se ta hodnota ocení. Motiv funguje jako logo, textura i graf (kruh = rok).",
+    "assets": [
+      "Letokruhy – logo, textura pozadí, infografika let",
+      "Bordó (v kategorii poradenství neobvyklá)",
+      "Měkké patkové písmo Fraunces",
+      "Věta „Hodnota, která roste léta.“"
+    ],
+    "voice": "Lidský, uznalý, osobní. Oceňuje práci majitele, mluví o letech, rodině a odkazu – bez patosu.",
+    "headline": "Léta jste budovali hodnotu. Nechte si ji ocenit.",
+    "colors": [
+      {
+        "id": "bordeaux",
+        "name": "Bordó",
+        "hex": "#6B1D33",
+        "role": "Hlavní barva – logo, plochy, nadpisy",
+        "share": 40,
+        "rgb": [
+          107,
+          29,
+          51
+        ],
+        "cmyk_orientacni": [
+          0,
+          73,
+          52,
+          58
+        ]
+      },
+      {
+        "id": "linen",
+        "name": "Len",
+        "hex": "#F1E9DC",
+        "role": "Podklad",
+        "share": 35,
+        "rgb": [
+          241,
+          233,
+          220
+        ],
+        "cmyk_orientacni": [
+          0,
+          3,
+          9,
+          5
+        ]
+      },
+      {
+        "id": "graphite",
+        "name": "Grafit",
+        "hex": "#26211F",
+        "role": "Text, letokruhy",
+        "share": 15,
+        "rgb": [
+          38,
+          33,
+          31
+        ],
+        "cmyk_orientacni": [
+          0,
+          13,
+          18,
+          85
+        ]
+      },
+      {
+        "id": "oak",
+        "name": "Dub",
+        "hex": "#A8743F",
+        "role": "Akcent – grafy, ikony (ne pro drobný text)",
+        "share": 10,
+        "rgb": [
+          168,
+          116,
+          63
+        ],
+        "cmyk_orientacni": [
+          0,
+          31,
+          62,
+          34
+        ]
+      }
+    ],
+    "fonts": {
+      "display": "Fraunces",
+      "text": "Inter"
+    }
+  }
+]

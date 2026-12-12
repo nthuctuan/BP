@@ -3,3 +3,4 @@ test-results/
 .DS_Store
 *.log
 legent-agents/data/
+tools/brand/.cache/
