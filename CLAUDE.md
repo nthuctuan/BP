@@ -17,8 +17,9 @@ Repozitář obsahuje dva statické weby a sadu AI agentů:
   **Užší výběr** (seznam potenciálních verzí): **01 Čistý** – `SHORTLIST` v `tools/brand/logos.py`, soubory
   v `brand/logo-navrhy/uzsi-vyber/`. Kola 2 (02–08, kromě 01) a 3 (09–16, styly písma) nevybrána;
   kolo 4 (17–24, obrazové symboly) hodnoceno 7/10 – graficky dobré, ale příliš obecné vůči podstatě firmy.
-  Kolo 5 (25–32) čeká na reakci: každý symbol vystihuje konkrétní část podstaty (předání firmy, příprava
-  18–36 měsíců předem, firma funguje bez majitele, skutečná hodnota, odkaz). Logo má vystihovat podstatu Legacy.
+  Kolo 5 (25–32, symboly podstaty): líbily se **myšlenky 26 Odkaz** (legacy = odkaz = článek řetězu) a
+  **28 Včas** (přesýpací hodiny, příprava 18–36 měsíců předem), ne jejich provedení. Kolo 6 (33–42) čeká na
+  reakci: tyto myšlenky v moderním provedení + jejich spojení + nové moderní směry. Logo má vystihovat podstatu Legacy.
 - Vietnamská stránka `vi/index.html` zůstává – je o službách Legacy Enterprises pro vietnamské podnikatele
   v ČR (nástupnictví, prodej firmy), ne o platformě Viets.
 

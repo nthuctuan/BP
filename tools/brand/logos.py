@@ -457,6 +457,127 @@ def s_lens(c, k, mono):
           f'<circle cx="42" cy="42" r="29" fill="none" stroke="{k[0]}" stroke-width="8"/>' + bars, (9, 9, 94.5, 94.5))
 
 
+# ---------------------------------------------------------------- kolo 6: Odkaz a Včas jinak, moderně
+def _id(prefix):
+    _mask_n[0] += 1
+    return f'{prefix}{_mask_n[0]}'
+
+
+def _grad(c1, c2, x1=0, y1=0, x2=100, y2=100):
+    gid = _id('g')
+    return gid, (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
+                 f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>')
+
+
+def _full_stadium(a, b):
+    return f'M{a + 16} 34H{b - 16}A16 16 0 0 1 {b - 16} 66H{a + 16}A16 16 0 0 1 {a + 16} 34Z'
+
+
+def s_link_overlap(c, k, mono):
+    d1, d2 = _full_stadium(6, 62), _full_stadium(38, 94)
+    mid = _id('m')
+    third = k[0] if mono else k[2]
+    body = (f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">'
+            f'<path d="{d2}" fill="none" stroke="#fff" stroke-width="13"/></mask>'
+            f'<path d="{d1}" fill="none" stroke="{k[0]}" stroke-width="13"/>'
+            f'<path d="{d2}" fill="none" stroke="{k[1]}" stroke-width="13"/>'
+            f'<path d="{d1}" fill="none" stroke="{third}" stroke-width="13" mask="url(#{mid})"/>')
+    c.raw(f'<g transform="rotate(-32 50 50)">{body}</g>', (3, 12, 97, 88))
+
+
+def s_link_badge(c, k, mono):
+    l1, l2 = (12, 60), (40, 88)
+    cut = (f'<path d="{_stadium(*l1, "top")}" fill="none" stroke="#000" stroke-width="7"/>'
+           f'<path d="{_stadium(*l2, "top")}" fill="none" stroke="#fff" stroke-width="16"/>'
+           f'<path d="{_stadium(*l2, "top")}" fill="none" stroke="#000" stroke-width="7"/>'
+           f'<path d="{_stadium(*l2, "bottom")}" fill="none" stroke="#000" stroke-width="7"/>'
+           f'<path d="{_stadium(*l1, "bottom")}" fill="none" stroke="#fff" stroke-width="16"/>'
+           f'<path d="{_stadium(*l1, "bottom")}" fill="none" stroke="#000" stroke-width="7"/>')
+    _mask(c, f'<circle cx="50" cy="50" r="47" fill="{k[0]}"/><circle cx="50" cy="50" r="47" fill="none" stroke="{k[1]}" stroke-width="0"/>',
+          f'<g transform="rotate(-32 50 50)">{cut}</g>', (3, 3, 97, 97))
+    if not mono:
+        c.raw(f'<circle cx="50" cy="50" r="47" fill="none" stroke="{k[1]}" stroke-width="3"/>', (1.5, 1.5, 98.5, 98.5))
+
+
+def s_infinity(c, k, mono):
+    A = 'M50 50C36 30 8 28 8 50C8 72 36 70 50 50'
+    B = 'M50 50C64 30 92 28 92 50C92 72 64 70 50 50'
+    if mono:
+        col, defs = k[0], ''
+    else:
+        gid, defs = _grad(k[0], k[1], 8, 50, 92, 50)
+        col = f'url(#{gid})'
+    c.raw(f'<defs>{defs}</defs><path d="{A}" fill="none" stroke="{col}" stroke-width="13" stroke-linecap="round"/>'
+          f'<path d="{B}" fill="none" stroke="{col}" stroke-width="13" stroke-linecap="round"/>'
+          f'<path d="M43 59.5L57 40.5" stroke="{SEP[0]}" stroke-width="21"/><path d="M41.5 61.5L58.5 38.5" stroke="{col}" stroke-width="13"/>',
+          (1.5, 27, 98.5, 73))
+
+
+def s_l_link(c, k, mono):
+    S = SEP[0]
+    R = lambda x, y, w, h, col: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{col}"/>'
+    c.raw(R(14, 10, 20, 66, k[0]) + R(14, 56, 66, 20, k[0])            # L1 (roh vlevo dole)
+          + R(62, 53, 4, 26, S) + R(86, 53, 4, 26, S)                   # mezera: L2 nad L1 vpravo dole
+          + R(66, 24, 20, 66, k[1]) + R(20, 24, 66, 20, k[1])           # L2 (roh vpravo nahoře)
+          + R(10, 21, 4, 26, S) + R(34, 21, 4, 26, S)                   # mezera: L1 nad L2 vlevo nahoře
+          + R(14, 21, 20, 26, k[0]), (14, 10, 86, 90))
+
+
+def s_hg_triangles(c, k, mono):
+    c.raw(f'<path d="M22 10H78L50 50Z" fill="none" stroke="{k[0]}" stroke-width="6" stroke-linejoin="round"/>'
+          f'<path d="M50 50L78 90H22Z" fill="{k[0]}" stroke="{k[0]}" stroke-width="6" stroke-linejoin="round"/>'
+          f'<path d="M41 37H59L50 50Z" fill="{k[1]}"/>', (19, 7, 81, 93))
+
+
+def s_hg_badge(c, k, mono):
+    _mask(c, f'<rect x="4" y="4" width="92" height="92" rx="26" fill="{k[0]}"/>',
+          '<path d="M30 22H70L50 50Z" fill="#000"/><path d="M50 50L70 78H30Z" fill="#000"/>', (4, 4, 96, 96))
+    c.raw(f'<path d="M37.5 78L50 60.5L62.5 78Z" fill="{k[1]}"/><path d="M38 22H62L50 34Z" fill="{k[1]}"/>', (4, 4, 96, 96))
+
+
+def s_hg_bowls(c, k, mono):
+    if mono:
+        col, defs = k[0], ''
+    else:
+        gid, defs = _grad(k[1], k[2], 50, 54, 50, 92)
+        col = f'url(#{gid})'
+    c.raw(f'<defs>{defs}</defs><path d="M14 10A36 36 0 0 0 86 10Z" fill="none" stroke="{k[0]}" stroke-width="5" stroke-linejoin="round"/>'
+          f'<path d="M14 90A36 36 0 0 1 86 90Z" fill="{col}"/><circle cx="50" cy="50" r="3.6" fill="{k[0]}"/>', (11.5, 7.5, 88.5, 90))
+
+
+def s_hg_links(c, k, mono):
+    mid = _id('m')
+    third = k[0] if mono else k[3]
+    ring1 = '<circle cx="50" cy="32" r="17" fill="none" stroke="{}" stroke-width="8"{}/>'
+    ring2 = '<circle cx="50" cy="68" r="17" fill="none" stroke="{}" stroke-width="8"/>'
+    c.raw(f'<rect x="24" y="1" width="52" height="6" rx="2" fill="{k[0]}"/><rect x="24" y="93" width="52" height="6" rx="2" fill="{k[0]}"/>'
+          f'<path d="M37.6 76A13 13 0 0 0 62.4 76Z" fill="{k[2] if not mono else k[0]}"/>'
+          f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">{ring2.format("#fff")}</mask>'
+          + ring1.format(k[0], '') + ring2.format(k[1]) + ring1.format(third, f' mask="url(#{mid})"'), (24, 1, 76, 99))
+
+
+def s_ribbon(c, k, mono):
+    if mono:
+        c.raw(f'<path d="M18 8H40V68H88V90H18Z" fill="{k[0]}"/><path d="M18 90L40 68V90Z" fill="{SEP[0]}" fill-opacity=".45"/>', (18, 8, 88, 90))
+        return
+    gid, defs = _grad(k[0], k[1], 29, 8, 29, 90)
+    c.raw(f'<defs>{defs}</defs><rect x="18" y="8" width="22" height="82" fill="url(#{gid})"/>'
+          f'<rect x="40" y="68" width="48" height="22" fill="{k[1]}"/><path d="M18 90L40 68V90Z" fill="{k[2]}"/>', (18, 8, 88, 90))
+
+
+def s_venn(c, k, mono):
+    cid = _id('c')
+    if mono:
+        c.raw(f'<circle cx="36" cy="50" r="30" fill="none" stroke="{k[0]}" stroke-width="5"/>'
+              f'<circle cx="64" cy="50" r="30" fill="none" stroke="{k[0]}" stroke-width="5"/>'
+              f'<clipPath id="{cid}"><circle cx="36" cy="50" r="30"/></clipPath><circle cx="64" cy="50" r="30" fill="{k[0]}" clip-path="url(#{cid})"/>',
+              (3.5, 17.5, 96.5, 82.5))
+        return
+    c.raw(f'<circle cx="36" cy="50" r="30" fill="{k[0]}"/><circle cx="64" cy="50" r="30" fill="{k[1]}"/>'
+          f'<clipPath id="{cid}"><circle cx="36" cy="50" r="30"/></clipPath><circle cx="64" cy="50" r="30" fill="{k[2]}" clip-path="url(#{cid})"/>',
+          (6, 20, 94, 80))
+
+
 LOGOS = [
     ('01-cisty', 'Čistý', 'Jen název v moderním bezpatkovém písmu. Nic navíc – funguje všude, nestárne.', '#151515', '#151515', n1, None),
     ('02-kapitalky', 'Kapitálky', 'Klasické verzálky s jemnou linkou. Klidné, důvěryhodné, jako advokátní kancelář.', '#1D2B45', '#9C7F4F', n2, None),
@@ -495,16 +616,28 @@ LOGOS4 = [
     ('30-podpis', 'Podpis', 'Hrot pera a tah podpisu: okamžik, kdy se podepisuje smlouva o prodeji – a zároveň „odkaz“, který majitel píše celý život.', ('#1D2A3A', '#B8893B'), s_nib),
     ('31-pokracovani', 'Pokračování', 'Plné L a jeho obrys o krok dál: stejná firma, stejný základ, v dalších rukou. Odkaz, který pokračuje i bez zakladatele.', ('#12355B', '#E0A030'), s_echo),
     ('32-skutecna-hodnota', 'Skutečná hodnota', 'Lupa nad rostoucími sloupci: „Vaše firma stojí víc, než si myslíte. Ukážeme vám, o kolik.“ – první věc, kterou Legacy pro majitele dělá.', ('#13293D', '#2E9E6A'), s_lens),
+    # kolo 6 (12. 12.) – myšlenky 26 Odkaz a 28 Včas v jiném, moderním provedení + nové moderní směry
+    ('33-odkaz-prekryv', 'Odkaz · překryv', 'Myšlenka 26 moderně: dva články se nepřekrývají „pod a nad“, ale prolínají – v místě spojení vzniká třetí barva. Spojení dvou generací vytváří něco nového.', ('#3730A3', '#14B8A6', '#0F172A'), s_link_overlap),
+    ('34-odkaz-odznak', 'Odkaz · odznak', 'Myšlenka 26 jako kulatý odznak: propojené články vyřezané do plné plochy. Funguje skvěle jako ikona a razítko.', ('#0F2E4C', '#E0A030'), s_link_badge),
+    ('35-odkaz-nekonecno', 'Odkaz · nekonečno', 'Myšlenka 26 jako jedna nepřerušená stuha s barevným přechodem: odkaz, který nekončí, jen přechází z jedné barvy do druhé – od majitele k nástupci.', ('#4338CA', '#06B6D4'), s_infinity),
+    ('36-odkaz-dve-l', 'Odkaz · dvě L', 'Myšlenka 26 z písmen: dvě L do sebe zaklesnutá jako články řetězu. Dvě generace, jedno jméno, nerozpojitelné.', ('#111827', '#F97316'), s_l_link),
+    ('37-vcas-trojuhelniky', 'Včas · geometrie', 'Myšlenka 28 zjednodušená na dva trojúhelníky: horní prázdný s posledním zrnkem, dolní plný. Čas přípravy se proměnil v hodnotu.', ('#1E293B', '#F59E0B'), s_hg_triangles),
+    ('38-vcas-dlazdice', 'Včas · dlaždice', 'Myšlenka 28 jako moderní dlaždice aplikace: přesýpací hodiny vyřezané do plochy, zbývající a nasypaný čas barevně.', ('#7C2D12', '#FDBA74'), s_hg_badge),
+    ('39-vcas-misky', 'Včas · dvě misky', 'Myšlenka 28 abstraktně: dvě misky a padající zrnko. Horní (čas) se vyprazdňuje, dolní (hodnota firmy) se plní.', ('#1E1B4B', '#7C3AED', '#22D3EE'), s_hg_bowls),
+    ('40-odkaz-v-case', 'Odkaz v čase', 'Spojení obou myšlenek: přesýpací hodiny, jejichž baňky jsou dva propojené články řetězu. Předání, které se připravuje včas.', ('#0F2E4C', '#0EA5A4', '#E0A030', '#0A1B2C'), s_hg_links),
+    ('41-stuha', 'Stuha', 'Nový moderní směr: písmeno L jako přeložená stuha – jeden pruh, který na rohu změní směr. Firma pokračuje, jen jiným směrem.', ('#1D4ED8', '#60A5FA', '#1E3A8A'), s_ribbon),
+    ('42-prunik', 'Průnik', 'Nový moderní směr: dva kruhy – majitel a nástupce nebo kupec. Jejich průnik je to, co se předává: firma, hodnota, odkaz.', ('#0F766E', '#F59E0B', '#134E4A'), s_venn),
 ]
 def round_of(num):
     n = int(num)
-    return 2 if n <= 8 else 3 if n <= 16 else 4 if n <= 24 else 5
+    return 2 if n <= 8 else 3 if n <= 16 else 4 if n <= 24 else 5 if n <= 32 else 6
 
 
 ROUND_TITLES = {2: 'Kolo 2 – nevybrané návrhy', 3: 'Kolo 3 – nevybrané návrhy (styly písma)',
-                4: 'Kolo 4 – obrazové symboly (hodnocení 7/10: příliš obecné)'}
+                4: 'Kolo 4 – obrazové symboly (hodnocení 7/10: příliš obecné)',
+                5: 'Kolo 5 – podstata Legacy (líbily se myšlenky 26 Odkaz a 28 Včas, ne jejich provedení)'}
 SHORTLIST = ['01']          # užší výběr majitele
-CURRENT = 5                 # aktuální kolo
+CURRENT = 6                 # aktuální kolo
 
 
 def render(fn, ink, acc, pad=0):
@@ -584,7 +717,7 @@ def main():
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Návrhy loga Legacy</title>
 <meta name="description" content="Jednoduché návrhy loga Legacy Enterprises k výběru: užší výběr a nová kola.">
-<meta name="claude:search" content="Legacy Enterprises logo návrhy symbol klíč odkaz řetěz růst exit podpis hodnota">
+<meta name="claude:search" content="Legacy Enterprises logo návrhy odkaz řetěz přesýpací hodiny včas moderní">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#F6F6F4,#151514);--fg:light-dark(#1A1A19,#ECEBE8);--mut:light-dark(#62615C,#A6A49E);
   --card:light-dark(#FFFFFF,#1F1E1C);--line:light-dark(#E3E1DC,#2F2E2B)}}
@@ -619,8 +752,8 @@ h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weigh
 <div class="grid">
 {''.join(c for n, c in cards if n in SHORTLIST)}
 </div>
-<h2 class="sec">Kolo {CURRENT} – podstata Legacy Enterprises <small>{sum(1 for n, _ in cards if round_of(n) == CURRENT)}</small></h2>
-<p class="sec-note"><b>Co Legacy dělá:</b> pomáhá majitelům předat to, co celý život budovali – včas (18–36 měsíců předem) připraví firmu, aby fungovala bez nich, ukáže a zvýší její skutečnou hodnotu a dovede ji k prodeji nebo nástupci. Každý symbol vystihuje jednu konkrétní část; název je písmem z 01.</p>
+<h2 class="sec">Kolo {CURRENT} – Odkaz a Včas jinak, moderně <small>{sum(1 for n, _ in cards if round_of(n) == CURRENT)}</small></h2>
+<p class="sec-note">Z kola 5 se líbily myšlenky <b>26 Odkaz</b> (legacy = odkaz = článek řetězu) a <b>28 Včas</b> (příprava 18–36 měsíců předem). Tady jsou v jiném, modernějším provedení (33–39), jejich spojení (40) a dva nové moderní směry (41–42). Název je písmem z 01.</p>
 <div class="grid">
 {''.join(c for n, c in cards if round_of(n) == CURRENT)}
 </div>
