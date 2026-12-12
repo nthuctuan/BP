@@ -388,6 +388,75 @@ def with_wm(sym):
     return fn
 
 
+# ---------------------------------------------------------------- kolo 5: podstata Legacy Enterprises
+SEP = ['#FFFFFF']   # barva podkladu pro oddělovací mezery (nastavuje main podle varianty)
+
+
+def s_keyl(c, k, mono):
+    body = (f'<circle cx="38" cy="22" r="15" fill="none" stroke="{k[0]}" stroke-width="10"/>'
+            f'<rect x="32" y="36" width="12" height="56" fill="{k[0]}"/><rect x="32" y="80" width="50" height="12" fill="{k[0]}"/>'
+            f'<rect x="56" y="91" width="9" height="11" fill="{k[0]}"/><rect x="70" y="91" width="12" height="7" fill="{k[0]}"/>'
+            f'<circle cx="38" cy="22" r="5" fill="{k[1]}"/>')
+    c.raw(body, (18, 2, 82, 102))
+
+
+def _stadium(a, b, half):
+    if half == 'top':
+        return f'M{a} 50A16 16 0 0 1 {a + 16} 34H{b - 16}A16 16 0 0 1 {b} 50'
+    return f'M{b} 50A16 16 0 0 1 {b - 16} 66H{a + 16}A16 16 0 0 1 {a} 50'
+
+
+def s_link(c, k, mono):
+    sw = 9
+    def piece(a, b, half, col, over):
+        d = _stadium(a, b, half)
+        sep = f'<path d="{d}" fill="none" stroke="{SEP[0]}" stroke-width="{sw + 6}"/>' if over else ''
+        return sep + f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}"/>'
+    l1, l2 = (6, 62), (38, 94)
+    body = (piece(*l1, 'top', k[0], False) + piece(*l2, 'top', k[1], True)
+            + piece(*l2, 'bottom', k[1], False) + piece(*l1, 'bottom', k[0], True))
+    c.raw(f'<g transform="rotate(-32 50 50)">{body}</g>', (4, 14, 96, 86))
+
+
+def s_growth(c, k, mono):
+    bars = ''.join(f'<rect x="{x}" y="{88 - h}" width="15" height="{h}" fill="{k[0]}"/>' for x, h in ((6, 22), (26, 36), (46, 52)))
+    arrow = f'<path d="M66 88V30H60L74 10L88 30H82V88Z" fill="{k[1]}"/>'
+    c.raw(bars + arrow + f'<rect x="2" y="92" width="90" height="4" fill="{k[0]}"/>', (2, 10, 92, 96))
+
+
+def s_hourglass(c, k, mono):
+    glass = 'M27 14C27 38 46 43 46 50C46 57 27 62 27 86H73C73 62 54 57 54 50C54 43 73 38 73 14Z'
+    c.raw(f'<rect x="16" y="6" width="68" height="8" rx="2" fill="{k[0]}"/><rect x="16" y="86" width="68" height="8" rx="2" fill="{k[0]}"/>'
+          f'<path d="{glass}" fill="none" stroke="{k[0]}" stroke-width="5" stroke-linejoin="round"/>'
+          f'<path d="M35 25H65C63 35 54 41 50 45C46 41 37 35 35 25Z" fill="{k[1]}"/>'
+          f'<path d="M50 46V76" stroke="{k[1]}" stroke-width="2.4"/>'
+          f'<path d="M33 85C38 75 45 71 50 71C55 71 62 75 67 85Z" fill="{k[1]}"/>', (16, 6, 84, 94))
+
+
+def s_exit(c, k, mono):
+    c.raw(f'<path d="M54 26H10V90H74V46" fill="none" stroke="{k[0]}" stroke-width="10" stroke-linejoin="miter"/>'
+          f'<path d="M40 60L80 20" stroke="{k[1]}" stroke-width="10"/><path d="M62 8H92V38Z" fill="{k[1]}"/>', (5, 8, 92, 95))
+
+
+def s_nib(c, k, mono):
+    nib = 'M50 92L29 52C29 36 38 22 50 6C62 22 71 36 71 52Z'
+    cut = '<path d="M50 94V58" stroke="#000" stroke-width="3.5"/><circle cx="50" cy="55" r="5.5" fill="#000"/>'
+    _mask(c, f'<path d="{nib}" fill="{k[0]}"/>', cut, (29, 6, 71, 92))
+    c.raw(f'<path d="M52 95C64 84 76 100 96 86" fill="none" stroke="{k[1]}" stroke-width="5" stroke-linecap="round"/>', (29, 6, 98.5, 97))
+
+
+def s_echo(c, k, mono):
+    L = 'M8 22H32V70H72V94H8Z'
+    c.raw(f'<path d="{L}" transform="translate(18 -16)" fill="none" stroke="{k[1]}" stroke-width="5" stroke-linejoin="miter"/>'
+          f'<path d="{L}" fill="{k[0]}" stroke="{SEP[0]}" stroke-width="5" paint-order="stroke"/>', (5.5, 3.5, 92.5, 96.5))
+
+
+def s_lens(c, k, mono):
+    bars = ''.join(f'<rect x="{x}" y="{58 - h}" width="8" height="{h}" fill="{k[1]}"/>' for x, h in ((26, 12), (38, 21), (50, 31)))
+    c.raw(f'<path d="M62 62L88 88" stroke="{k[0]}" stroke-width="13" stroke-linecap="round"/>'
+          f'<circle cx="42" cy="42" r="29" fill="none" stroke="{k[0]}" stroke-width="8"/>' + bars, (9, 9, 94.5, 94.5))
+
+
 LOGOS = [
     ('01-cisty', 'Čistý', 'Jen název v moderním bezpatkovém písmu. Nic navíc – funguje všude, nestárne.', '#151515', '#151515', n1, None),
     ('02-kapitalky', 'Kapitálky', 'Klasické verzálky s jemnou linkou. Klidné, důvěryhodné, jako advokátní kancelář.', '#1D2B45', '#9C7F4F', n2, None),
@@ -417,15 +486,25 @@ LOGOS4 = [
     ('22-most', 'Most', 'Most mezi majitelem a kupcem nebo nástupcem. Spojuje dva břehy, ani jeden nemusí ustoupit.', ('#0F3B57', '#3FA7C9'), s_bridge),
     ('23-kostky', 'Kostky', 'Písmeno L poskládané z kostek ve 3D – firma postavená kus po kusu, pevná a přehledná.', ('#13293D', '#2F6690', '#9CC3E4'), s_cubes),
     ('24-krajina', 'Krajina', 'Slunce nad krajinou v barevné dlaždici: nový začátek pro majitele i pro firmu.', ('#13324B', '#F2B33D', '#3D7A63', '#6FAE84'), s_landscape),
+    # kolo 5 (12. 12.) – každý symbol vystihuje konkrétní část toho, co Legacy Enterprises dělá
+    ('25-klic-l', 'Klíč ve tvaru L', 'Předání firmy + jméno značky v jednom: klíč, jehož dřík a zuby tvoří písmeno L. Firma připravená tak, aby se dala předat jako klíče.', ('#14304F', '#E0A030'), s_keyl),
+    ('26-odkaz', 'Odkaz', 'Legacy česky znamená odkaz – a odkaz je i článek řetězu. Dva propojené články: majitel a kupec nebo nástupce, jeden řetěz, nic se nepřetrhne.', ('#1B2F4B', '#C9953C'), s_link),
+    ('27-rust', 'Růst k prodeji', 'Tři sloupce přípravy a čtvrtý jako šipka vzhůru: během 18–36 měsíců firma získá na hodnotě a pak se prodá za cenu, kterou si zaslouží.', ('#16324F', '#2E9E6A'), s_growth),
+    ('28-cas', 'Včas', 'Přesýpací hodiny: příprava na prodej se dělá 18–36 měsíců dopředu. Hodnota se přesypává do firmy, dokud je na to čas.', ('#1C2B3A', '#D9822B'), s_hourglass),
+    ('29-exit', 'Exit', 'Čtverec je firma, šipka je majitel, který z ní odchází připravenou cestou. Firma zůstává stát – to je celý smysl přípravy.', ('#111827', '#E4572E'), s_exit),
+    ('30-podpis', 'Podpis', 'Hrot pera a tah podpisu: okamžik, kdy se podepisuje smlouva o prodeji – a zároveň „odkaz“, který majitel píše celý život.', ('#1D2A3A', '#B8893B'), s_nib),
+    ('31-pokracovani', 'Pokračování', 'Plné L a jeho obrys o krok dál: stejná firma, stejný základ, v dalších rukou. Odkaz, který pokračuje i bez zakladatele.', ('#12355B', '#E0A030'), s_echo),
+    ('32-skutecna-hodnota', 'Skutečná hodnota', 'Lupa nad rostoucími sloupci: „Vaše firma stojí víc, než si myslíte. Ukážeme vám, o kolik.“ – první věc, kterou Legacy pro majitele dělá.', ('#13293D', '#2E9E6A'), s_lens),
 ]
 def round_of(num):
     n = int(num)
-    return 2 if n <= 8 else 3 if n <= 16 else 4
+    return 2 if n <= 8 else 3 if n <= 16 else 4 if n <= 24 else 5
 
 
-ROUND_TITLES = {2: 'Kolo 2 – nevybrané návrhy', 3: 'Kolo 3 – nevybrané návrhy (styly písma)'}
+ROUND_TITLES = {2: 'Kolo 2 – nevybrané návrhy', 3: 'Kolo 3 – nevybrané návrhy (styly písma)',
+                4: 'Kolo 4 – obrazové symboly (hodnocení 7/10: příliš obecné)'}
 SHORTLIST = ['01']          # užší výběr majitele
-CURRENT = 4                 # aktuální kolo
+CURRENT = 5                 # aktuální kolo
 
 
 def render(fn, ink, acc, pad=0):
@@ -475,12 +554,15 @@ def main():
         cards.append((num, card(num, name, idea, ink, color, white, black, icon)))
     for slug, name, idea, pal, sym in LOGOS4:
         fn = with_wm(sym)
+        SEP[0] = '#FFFFFF'
         color = render4(fn, pal, False, '#151515')
-        white = render4(fn, ('#FFFFFF',) + pal[1:], False, '#FFFFFF')
         black = render4(fn, ('#000000',) * len(pal), True, '#000000')
+        SEP[0] = pal[0]
+        white = render4(fn, ('#FFFFFF',) + pal[1:], False, '#FFFFFF')
         c = Canvas()
         sym(c, ('#FFFFFF',) + pal[1:], False)
         ic = c.svg(pad=12, label='ikona')
+        SEP[0] = '#FFFFFF'
         csym = Canvas()
         sym(csym, pal, False)
         symbol = csym.svg(label='symbol')
@@ -502,7 +584,7 @@ def main():
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Návrhy loga Legacy</title>
 <meta name="description" content="Jednoduché návrhy loga Legacy Enterprises k výběru: užší výběr a nová kola.">
-<meta name="claude:search" content="Legacy Enterprises logo návrhy symbol strom klíč pochodeň most kompas">
+<meta name="claude:search" content="Legacy Enterprises logo návrhy symbol klíč odkaz řetěz růst exit podpis hodnota">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#F6F6F4,#151514);--fg:light-dark(#1A1A19,#ECEBE8);--mut:light-dark(#62615C,#A6A49E);
   --card:light-dark(#FFFFFF,#1F1E1C);--line:light-dark(#E3E1DC,#2F2E2B)}}
@@ -537,8 +619,8 @@ h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weigh
 <div class="grid">
 {''.join(c for n, c in cards if n in SHORTLIST)}
 </div>
-<h2 class="sec">Kolo {CURRENT} – obrazové symboly <small>{sum(1 for n, _ in cards if round_of(n) == CURRENT)}</small></h2>
-<p class="sec-note">Výraznější grafika s obrázkem. Název je ve všech návrzích sázený písmem z 01, aby vynikl rozdíl v symbolu.</p>
+<h2 class="sec">Kolo {CURRENT} – podstata Legacy Enterprises <small>{sum(1 for n, _ in cards if round_of(n) == CURRENT)}</small></h2>
+<p class="sec-note"><b>Co Legacy dělá:</b> pomáhá majitelům předat to, co celý život budovali – včas (18–36 měsíců předem) připraví firmu, aby fungovala bez nich, ukáže a zvýší její skutečnou hodnotu a dovede ji k prodeji nebo nástupci. Každý symbol vystihuje jednu konkrétní část; název je písmem z 01.</p>
 <div class="grid">
 {''.join(c for n, c in cards if round_of(n) == CURRENT)}
 </div>
