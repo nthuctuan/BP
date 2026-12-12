@@ -274,6 +274,120 @@ def n16(c, ink, acc):  # cesta
     c.text('SpaceGrotesk-Regular', 'Enterprises', cap, 86, 31 + 6 + cap, ink, -0.1)
 
 
+# ---------------------------------------------------------------- kolo 4: obrazové symboly
+# Symbol se kreslí do čtverce 100×100. cols = paleta (0 = hlavní tmavá), mono = jednobarevná verze.
+def _mask(c, body, cut, box=(0, 0, 100, 100)):
+    _mask_n[0] += 1
+    mid = f'm{_mask_n[0]}'
+    c.raw(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">'
+          f'<rect x="-20" y="-20" width="140" height="140" fill="#fff"/>{cut}</mask><g mask="url(#{mid})">{body}</g>', box)
+
+
+def s_tree(c, k, mono):
+    roots = ''.join(f'<path d="{d}" fill="none" stroke="{k[1]}" stroke-width="6" stroke-linecap="round"/>' for d in (
+        'M50 74V95', 'M50 76Q46 88 30 92', 'M50 76Q54 88 70 92', 'M50 75Q38 80 22 80', 'M50 75Q62 80 78 80'))
+    body = (f'<circle cx="50" cy="32" r="29" fill="{k[0]}"/><rect x="44.5" y="48" width="11" height="22" fill="{k[0]}"/>'
+            f'<rect x="12" y="68" width="76" height="5" rx="2.5" fill="{k[0]}"/>' + roots)
+    cut = ('<path d="M50 62V36M50 46L38 32M50 40L62 26" fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>')
+    _mask(c, body, cut)
+
+
+def s_key(c, k, mono):
+    body = (f'<g transform="rotate(-40 50 50)"><circle cx="26" cy="50" r="17" fill="none" stroke="{k[0]}" stroke-width="11"/>'
+            f'<rect x="40" y="44.5" width="54" height="11" rx="2" fill="{k[0]}"/>'
+            f'<rect x="72" y="52" width="8" height="15" fill="{k[0]}"/><rect x="84" y="52" width="9" height="19" fill="{k[0]}"/>'
+            f'<circle cx="26" cy="50" r="6" fill="{k[1]}"/></g>')
+    c.raw(body, (2, 6, 98, 94))
+
+
+def s_torch(c, k, mono):
+    outer = 'M50 2C58 16 71 26 71 39C71 47 62 52 50 52C38 52 29 47 29 39C29 30 35 24 40 17C41 25 45 30 48 31C47 21 48 11 50 2Z'
+    inner = 'M50 22C55 30 61 35 61 41C61 46 56 49 50 49C44 49 39 46 39 41C39 36 45 30 50 22Z'
+    handle = f'<rect x="36" y="55" width="28" height="7" rx="2" fill="{k[0]}"/><path d="M41 64H59L54 97H46Z" fill="{k[0]}"/>'
+    if mono:
+        _mask(c, f'<path d="{outer}" fill="{k[0]}"/>', f'<path d="{inner}" fill="#000"/>')
+        c.raw(handle, (36, 55, 64, 97))
+    else:
+        c.raw(f'<path d="{outer}" fill="{k[1]}"/><path d="{inner}" fill="{k[2]}"/>' + handle, (29, 2, 71, 97))
+
+
+def s_peak(c, k, mono):
+    back = f'<path d="M50 90L72 52L96 90Z" fill="{k[2] if not mono else k[0]}"/>'
+    front = f'<path d="M4 90L42 24L80 90Z" fill="{k[0]}"/>'
+    snow = '<path d="M42 24L53 43L47 39L42 46L37 39L31 43Z" fill="#000"/>'
+    sep = '<path d="M80 90L42 24" fill="none" stroke="#000" stroke-width="3"/>' if mono else ''
+    _mask(c, back + front, snow + sep)
+    c.raw(f'<path d="M42 25V5" stroke="{k[0]}" stroke-width="3"/><path d="M43 5L58 10L43 15Z" fill="{k[1]}"/>', (4, 5, 96, 90))
+
+
+def s_compass(c, k, mono):
+    north = 'M50 10L58 42L50 50L42 42Z'
+    rest = 'M58 42L90 50L58 58L50 90L42 58L10 50L42 42L50 50Z'
+    body = (f'<circle cx="50" cy="50" r="45" fill="none" stroke="{k[0]}" stroke-width="5"/>'
+            f'<path d="{rest}" fill="{k[0]}"/><path d="{north}" fill="{k[1]}"/>')
+    cut = '<circle cx="50" cy="50" r="3.5" fill="#000"/>' + ('<path d="M42 42L58 42" stroke="#000" stroke-width="2.5"/>' if mono else '')
+    _mask(c, body, cut, (2.5, 2.5, 97.5, 97.5))
+
+
+def s_bridge(c, k, mono):
+    def y_at(x):
+        t = (x - 12) / 76
+        return (1 - t) ** 2 * 64 + 2 * t * (1 - t) * 0 + t * t * 64
+    hangers = ''.join(f'<path d="M{x} {y_at(x):.1f}V62" stroke="{k[0]}" stroke-width="3"/>' for x in (28, 39, 50, 61, 72))
+    waves = ''.join(f'<path d="M{x0} {y}q6 -5 12 0t12 0t12 0t12 0" fill="none" stroke="{k[1]}" stroke-width="4" stroke-linecap="round"/>'
+                    for x0, y in ((14, 80), (26, 92)))
+    c.raw(f'<path d="M12 64Q50 0 88 64" fill="none" stroke="{k[0]}" stroke-width="8" stroke-linecap="round"/>'
+          f'<rect x="2" y="60" width="96" height="8" rx="2" fill="{k[0]}"/>' + hangers + waves, (2, 28, 98, 95))
+
+
+def s_cubes(c, k, mono):
+    s, f = 15.5, 0.866
+    def P(x, y, z):
+        return (50 + (x - y) * s * f - 8, 30 + (x + y) * s * 0.5 - z * s + 40)
+    tones = (k[2], k[1], k[0]) if not mono else (k[0], k[0], k[0])
+    ops = ('1', '1', '1') if not mono else ('0.35', '0.7', '1')
+    out = []
+    for (x, y, z) in ((0, 0, 0), (0, 0, 1), (0, 0, 2), (1, 0, 0), (2, 0, 0)):
+        faces = (((x, y, z + 1), (x + 1, y, z + 1), (x + 1, y + 1, z + 1), (x, y + 1, z + 1)),
+                 ((x, y + 1, z + 1), (x + 1, y + 1, z + 1), (x + 1, y + 1, z), (x, y + 1, z)),
+                 ((x + 1, y, z + 1), (x + 1, y + 1, z + 1), (x + 1, y + 1, z), (x + 1, y, z)))
+        for face, tone, op in zip(faces, tones, ops):
+            pts = ' '.join(f'{P(*v)[0]:.2f},{P(*v)[1]:.2f}' for v in face)
+            out.append(f'<polygon points="{pts}" fill="{tone}" fill-opacity="{op}" stroke="{tone}" stroke-opacity="{op}" stroke-width="0.4" stroke-linejoin="round"/>')
+    xs = [P(*v)[0] for v in ((0, 1, 0), (3, 0, 0), (0, 0, 3), (3, 1, 1))]
+    ys = [P(*v)[1] for v in ((0, 0, 3), (3, 1, 0), (1, 1, 0))]
+    c.raw(''.join(out), (min(xs), min(ys), max(xs), max(ys)))
+
+
+def s_landscape(c, k, mono):
+    _mask_n[0] += 1
+    cid = f'cl{_mask_n[0]}'
+    hill1 = 'M-2 70Q28 46 58 64T102 56V102H-2Z'
+    hill2 = 'M-2 84Q36 64 102 80V102H-2Z'
+    if mono:
+        body = f'<rect width="100" height="100" rx="22" fill="{k[0]}"/>'
+        cut = (f'<circle cx="64" cy="36" r="13" fill="#000"/><path d="M-2 70Q28 46 58 64T102 56" fill="none" stroke="#000" stroke-width="3.5"/>'
+               f'<path d="M-2 84Q36 64 102 80" fill="none" stroke="#000" stroke-width="3.5"/>')
+        _mask(c, body, cut)
+    else:
+        c.raw(f'<clipPath id="{cid}"><rect width="100" height="100" rx="22"/></clipPath><g clip-path="url(#{cid})">'
+              f'<rect width="100" height="100" fill="{k[0]}"/><circle cx="64" cy="36" r="13" fill="{k[1]}"/>'
+              f'<path d="{hill1}" fill="{k[2]}"/><path d="{hill2}" fill="{k[3]}"/></g>', (0, 0, 100, 100))
+
+
+def wm01(c, x, color, cap=21, cy=50):
+    c.text('Manrope-Bold', 'Legacy', cap, x, cy - 6, color, -0.3)
+    c.text('Manrope-Regular', 'Enterprises', cap, x, cy + 6 + cap, color, -0.2)
+
+
+def with_wm(sym):
+    def fn(c, k, mono, text_color):
+        sym(c, k, mono)
+        x0, y0, x1, y1 = c.box
+        wm01(c, x1 + 20, text_color, cy=(y0 + y1) / 2 - 4)
+    return fn
+
+
 LOGOS = [
     ('01-cisty', 'Čistý', 'Jen název v moderním bezpatkovém písmu. Nic navíc – funguje všude, nestárne.', '#151515', '#151515', n1, None),
     ('02-kapitalky', 'Kapitálky', 'Klasické verzálky s jemnou linkou. Klidné, důvěryhodné, jako advokátní kancelář.', '#1D2B45', '#9C7F4F', n2, None),
@@ -293,15 +407,46 @@ LOGOS = [
     ('15-zaoblene', 'Zaoblené', 'Měkké zaoblené písmo na dva řádky. Lidské a přístupné, bez korporátního chladu.', '#1F4F52', '#1F4F52', n15, None),
     ('16-cesta', 'Cesta', 'Písmeno L nakreslené jednou linkou, která zahne a dojde k cíli (bod). Cesta k prodeji firmy.', '#141414', '#C2461C', n16, lambda c, i: path_l(c, i, i)),
 ]
-ROUNDS = {'01': 2, '02': 2, '03': 2, '04': 2, '05': 2, '06': 2, '07': 2, '08': 2}
+# kolo 4 (12. 12.) – obrazové, graficky výrazné symboly; název písmem z 01
+LOGOS4 = [
+    ('17-strom', 'Strom s kořeny', 'Koruna nad zemí, kořeny pod ní: co majitel vybudoval, i to, na čem firma stojí a co přetrvá.', ('#1E4D3A', '#B07A3B'), s_tree),
+    ('18-klic', 'Klíč', 'Předání klíčů – nejsrozumitelnější obraz prodeje firmy nebo předání nástupci.', ('#1B2F4B', '#E0A030'), s_key),
+    ('19-pochoden', 'Pochodeň', '„Předat pochodeň“: firma pokračuje dál, jen ji nese někdo další.', ('#1C2230', '#E4572E', '#F4B840'), s_torch),
+    ('20-vrchol', 'Vrchol', 'Hora s vlajkou na vrcholu: prodej firmy jako vrchol celé podnikatelské cesty.', ('#16324F', '#E4572E', '#8FA9BF'), s_peak),
+    ('21-kompas', 'Kompas', 'Směr a orientace v nejdůležitějším rozhodnutí majitele. Sever zvýrazněný barvou.', ('#13293D', '#D9822B'), s_compass),
+    ('22-most', 'Most', 'Most mezi majitelem a kupcem nebo nástupcem. Spojuje dva břehy, ani jeden nemusí ustoupit.', ('#0F3B57', '#3FA7C9'), s_bridge),
+    ('23-kostky', 'Kostky', 'Písmeno L poskládané z kostek ve 3D – firma postavená kus po kusu, pevná a přehledná.', ('#13293D', '#2F6690', '#9CC3E4'), s_cubes),
+    ('24-krajina', 'Krajina', 'Slunce nad krajinou v barevné dlaždici: nový začátek pro majitele i pro firmu.', ('#13324B', '#F2B33D', '#3D7A63', '#6FAE84'), s_landscape),
+]
+def round_of(num):
+    n = int(num)
+    return 2 if n <= 8 else 3 if n <= 16 else 4
+
+
+ROUND_TITLES = {2: 'Kolo 2 – nevybrané návrhy', 3: 'Kolo 3 – nevybrané návrhy (styly písma)'}
 SHORTLIST = ['01']          # užší výběr majitele
-CURRENT = 3                 # aktuální kolo (ostatní čísla nad 08 patří sem)
+CURRENT = 4                 # aktuální kolo
 
 
 def render(fn, ink, acc, pad=0):
     c = Canvas()
     fn(c, ink, acc)
     return c.svg(pad)
+
+
+def render4(fn, pal, mono, text_color, pad=0):
+    c = Canvas()
+    fn(c, pal, mono, text_color)
+    return c.svg(pad)
+
+
+def card(num, name, idea, ink, color, white, black, icon):
+    return f'''<article class="card" id="n{num}">
+  <div class="stage">{inline(color)}</div>
+  <div class="row"><span class="dark" style="background:{ink}">{inline(white)}</span>{icon}<span class="mini">{inline(black)}</span></div>
+  <h2><span>{num}</span> {html.escape(name)}</h2>
+  <p>{html.escape(idea)}</p>
+</article>'''
 
 
 def inline(s):
@@ -327,12 +472,28 @@ def main():
             open(os.path.join(OUT, f'{slug}-ikona.svg'), 'w').write(ic)
             icon = f'<span class="ico" style="background:{ink}">{inline(ic)}</span>'
         num = slug[:2]
-        cards.append((num, f'''<article class="card" id="n{num}">
-  <div class="stage">{inline(color)}</div>
-  <div class="row"><span class="dark" style="background:{ink}">{inline(white)}</span>{icon}<span class="mini">{inline(black)}</span></div>
-  <h2><span>{num}</span> {html.escape(name)}</h2>
-  <p>{html.escape(idea)}</p>
-</article>'''))
+        cards.append((num, card(num, name, idea, ink, color, white, black, icon)))
+    for slug, name, idea, pal, sym in LOGOS4:
+        fn = with_wm(sym)
+        color = render4(fn, pal, False, '#151515')
+        white = render4(fn, ('#FFFFFF',) + pal[1:], False, '#FFFFFF')
+        black = render4(fn, ('#000000',) * len(pal), True, '#000000')
+        c = Canvas()
+        sym(c, ('#FFFFFF',) + pal[1:], False)
+        ic = c.svg(pad=12, label='ikona')
+        csym = Canvas()
+        sym(csym, pal, False)
+        symbol = csym.svg(label='symbol')
+        for suffix, sv in (('', color), ('-bila', white), ('-cerna', black), ('-ikona', ic), ('-symbol', symbol)):
+            open(os.path.join(OUT, f'{slug}{suffix}.svg'), 'w').write(sv)
+        icon = f'<span class="ico" style="background:{pal[0]}">{inline(ic)}</span>'
+        num = slug[:2]
+        cards.append((num, card(num, name, idea, pal[0], color, white, black, icon)))
+    cards.sort()
+    past = ''.join(
+        f'<details class="past"><summary>{ROUND_TITLES[r]} ({sum(1 for n, _ in cards if round_of(n) == r and n not in SHORTLIST)})</summary>'
+        f'<div class="grid small">{"".join(cd for n, cd in cards if round_of(n) == r and n not in SHORTLIST)}</div></details>'
+        for r in sorted(ROUND_TITLES, reverse=True))
     page = f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -341,7 +502,7 @@ def main():
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Návrhy loga Legacy</title>
 <meta name="description" content="Jednoduché návrhy loga Legacy Enterprises k výběru: užší výběr a nová kola.">
-<meta name="claude:search" content="Legacy Enterprises logo návrhy monogram wordmark">
+<meta name="claude:search" content="Legacy Enterprises logo návrhy symbol strom klíč pochodeň most kompas">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#F6F6F4,#151514);--fg:light-dark(#1A1A19,#ECEBE8);--mut:light-dark(#62615C,#A6A49E);
   --card:light-dark(#FFFFFF,#1F1E1C);--line:light-dark(#E3E1DC,#2F2E2B)}}
@@ -363,7 +524,7 @@ h1{{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;m
 h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weight:500;margin-right:4px}}
 .card p{{margin:0 20px;color:var(--mut);font-size:.95rem}}
 .sec{{font-size:1.35rem;letter-spacing:-.01em;margin:40px 0 14px}}.sec small{{color:var(--mut);font-weight:500;font-size:.9rem;margin-left:4px}}
-.past{{margin-top:40px}}.past summary{{cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--mut);padding:8px 0}}
+.sec-note{{color:var(--mut);margin:-6px 0 16px;max-width:70ch}}.past{{margin-top:24px}}.past summary{{cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--mut);padding:8px 0}}
 .small .stage{{height:160px;padding:26px}}.small .stage svg{{max-height:80px}}
 .note{{color:var(--mut);font-size:.9rem;margin-top:32px;max-width:70ch}}
 @media (max-width:760px){{.grid{{grid-template-columns:1fr}}.stage{{height:180px;padding:28px}}.mini{{width:96px}}}}
@@ -376,14 +537,12 @@ h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weigh
 <div class="grid">
 {''.join(c for n, c in cards if n in SHORTLIST)}
 </div>
-<h2 class="sec">Kolo {CURRENT} – nové směry <small>{sum(1 for n, _ in cards if n not in ROUNDS)}</small></h2>
+<h2 class="sec">Kolo {CURRENT} – obrazové symboly <small>{sum(1 for n, _ in cards if round_of(n) == CURRENT)}</small></h2>
+<p class="sec-note">Výraznější grafika s obrázkem. Název je ve všech návrzích sázený písmem z 01, aby vynikl rozdíl v symbolu.</p>
 <div class="grid">
-{''.join(c for n, c in cards if n not in ROUNDS)}
+{''.join(c for n, c in cards if round_of(n) == CURRENT)}
 </div>
-<details class="past"><summary>Kolo 2 – nevybrané návrhy ({sum(1 for n, _ in cards if n in ROUNDS and n not in SHORTLIST)})</summary>
-<div class="grid small">
-{''.join(c for n, c in cards if n in ROUNDS and n not in SHORTLIST)}
-</div></details>
+{past}
 <p class="note">Barvy jsou zatím jen orientační; o paletě se rozhodne až po výběru loga. Před zavedením je potřeba rešerše ochranné známky (ÚPV, EUIPO). Všechna použitá písma jsou z Google Fonts, zdarma pod licencí SIL OFL.</p>
 </main></body></html>
 '''
@@ -395,7 +554,7 @@ h2{{font-size:1.15rem;margin:14px 20px 4px}}h2 span{{color:var(--mut);font-weigh
     for f in os.listdir(OUT):
         if f[:2] in SHORTLIST and f.endswith('.svg'):
             shutil.copy(os.path.join(OUT, f), short)
-    print('✓', len(LOGOS), 'návrhů →', OUT)
+    print('✓', len(LOGOS) + len(LOGOS4), 'návrhů →', OUT)
 
 
 if __name__ == '__main__':

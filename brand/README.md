@@ -1,7 +1,7 @@
 # Návrhy značky Legacy Enterprises
 
 > **Aktuálně: jen návrhy loga** → `logo-navrhy/index.html`. Užší výběr: **01 Čistý** (`logo-navrhy/uzsi-vyber/`).
-> Kolo 3 (09–16) čeká na reakci; kolo 2 (02–08) kromě 01 nevybráno. SVG barevné / bílé / černé.
+> Kolo 4 (17–24, obrazové symboly) čeká na reakci; kola 2 a 3 nevybrána. SVG barevné / bílé / černé.
 > Celá identita se zpracuje až po výběru loga. Níže popsané směry A–C (kolo 1) majitel 12. 12. 2026 zamítl;
 > soubory zůstávají jen pro záznam.
 
@@ -39,7 +39,7 @@ CMYK hodnoty jsou orientační převod z RGB – před tiskem nechte ověřit ti
 ## Generování
 
 ```
-npm run brand:logo   # kolo 2: tools/brand/logos.py → logo-navrhy/
+npm run brand:logo   # kola 2–4: tools/brand/logos.py → logo-navrhy/
 npm run brand        # kolo 1: fonts.py → build.py → render.mjs → office.py → portfolio.py (tools/brand/)
 ```
 
